@@ -93,8 +93,9 @@ final class PX8Controller: NSObject {
         try await discover(p)
         await ensureSlot(p)
         let flag = await readPhoneSlotFlag(p)
-        let connected = flag.map { $0 & 1 == 1 || audioRouteHasHeadphone() } ?? true
-        if connected { return .already }
+        if audioRouteHasHeadphone() { return .already }
+        guard let flag else { throw PX8Error.timeout }   // 상태를 못 읽었는데 "이미 연결됨"이라고 하지 않는다
+        if flag & 1 == 1 { return .already }
         return await requestConnect(p) ? .connected : .requested
     }
 

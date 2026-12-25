@@ -27,7 +27,7 @@ You can change modes from **Shortcuts, the Action Button, Control Center and hom
 - A Shortcuts action, **"Connect / Cycle ANC"**
   - If the headphones are not connected to this device, it **only connects** them.
   - If they are connected, it **cycles through the modes you pick** (2 or 3, in your order).
-- A button that **pulls the headphones over to this device** when they are connected to another one (Mac, iPad, ...)
+- A button and a Shortcuts action that **pull the headphones over to this device** when they are connected to another one (Mac, iPad, ...)
 - Home screen widgets: a fixed-button widget and one where you choose which modes to show
 
 ## Installation (sideloading)
@@ -109,11 +109,18 @@ When it finishes you get a message such as "Switched to Transparency" or "Connec
 2. Tap the blue mode name and choose **Noise Cancelling / Transparency / Off**.
 3. Make one per mode if you want to trigger each one separately from Siri or elsewhere.
 
+### A shortcut that only connects
+
+1. In a new shortcut, add the **이 기기에 헤드폰 연결** (Connect headphones to this device) action.
+2. Running it pulls the headphones over from another device. **It does not change the mode.**
+3. If they are already connected, it just tells you so.
+
 ### Siri
 
 Say the shortcut's name. The app also provides these phrases out of the box (they are in Korean):
 
 - "Px8S2Control 전환" (switch)
+- "Px8S2Control 연결" (connect)
 - "Px8S2Control 노이즈캔슬링" (noise cancelling)
 - "Px8S2Control 주변음 허용" (transparency)
 - "Px8S2Control 끄기" (off)
